@@ -48,7 +48,12 @@ public class TTSVoices {
       Tramways.LOGGER.warn("An error occurred whilst fetching announcement voices", e);
     }
 
-    DEFAULT_VOICE = defaultVoice.orElseThrow();
+    DEFAULT_VOICE = defaultVoice
+      .or(() -> voices.stream()
+          .filter(voice -> voice.id().equals("en-US-AvaNeutral"))
+          .findFirst())
+      .or(() -> voices.stream().findFirst())
+      .orElse(new Voice("en-US-AvaNeutral", "Microsoft Ava"));
     VALUES = voices;
   }
 
